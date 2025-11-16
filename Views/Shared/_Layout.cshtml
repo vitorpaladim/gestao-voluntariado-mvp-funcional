@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestão de Voluntariado</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GestaoVoluntariado.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top clean-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    Gestão Voluntariado
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="QuemSomos">Quem Somos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Contato">Contato</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Transparencia">Transparência</a>
+                        </li>
+                    </ul>
+                        @if (User.Identity?.IsAuthenticated ?? false)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @User.Identity?.Name
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Voluntario" asp-action="Perfil">Meu Perfil</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Voluntario" asp-action="BuscarProgramas">Programas</a></li>
+                                    <li><a class="dropdown-item" asp-area="" asp-controller="Voluntario" asp-action="MinhasInscricoes">Minhas Inscrições</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")">Sair</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-dark me-2" asp-controller="Account" asp-action="Login">Register now</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <!-- Coluna 1: Logo e Descrição -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold text-white">Gestão Voluntariado</h5>
+                    <p class="text-muted small">Conectando quem quer ajudar a quem precisa, com tecnologia confiável e um design único que representa as causas sociais de verdade.</p>
+                    <p class="text-muted small mt-3">
+                        Email: contato@gestaovoluntariado.com<br>
+                        Telefone: (11) 99999-9999
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Quick Links -->
+                <div class="col-md-2 mb-4">
+                    <h5 class="fw-bold text-white">Links Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="@Url.Action("Index", "Home")" class="text-light text-decoration-none small">Home</a></li>
+                        <li><a href="@Url.Action("QuemSomos", "Home")" class="text-light text-decoration-none small">Quem Somos</a></li>
+                        <li><a href="@Url.Action("Transparencia", "Home")" class="text-light text-decoration-none small">Transparência</a></li>
+                        <li><a href="@Url.Action("Contato", "Home")" class="text-light text-decoration-none small">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Suporte -->
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold text-white">Suporte</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none small">FAQ</a></li>
+                        <li><a href="#" class="text-light text-decoration-none small">Política de Privacidade</a></li>
+                        <li><a href="#" class="text-light text-decoration-none small">Termos de Uso</a></li>
+                        <li><a href="#" class="text-light text-decoration-none small">Ajuda para ONGs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Newsletter -->
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold text-white">Newsletter</h5>
+                    <p class="text-muted small">Receba oportunidades e notícias de impacto.</p>
+                    <form class="d-flex">
+                        <input type="email" class="form-control form-control-sm me-2" placeholder="Seu e-mail" required>
+                        <button class="btn btn-primary btn-sm" type="submit">Assinar</button>
+                    </form>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-2">🔗</a>
+                        <a href="#" class="text-light me-2">🔗</a>
+                        <a href="#" class="text-light me-2">🔗</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="small text-muted">&copy; 2025 - Gestão de Voluntariado. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

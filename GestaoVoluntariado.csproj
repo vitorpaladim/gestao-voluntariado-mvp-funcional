@@ -1,0 +1,91 @@
+﻿<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{5714B4AB-CC04-4CEA-B57E-A85596BA3AE7}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <NoStandardLibraries>false</NoStandardLibraries>
+    <AssemblyName>ConsoleApplication</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace>GestaoVoluntariado</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ONGController.cs" />
+    <Compile Include="Controllers\VoluntarioController.cs" />
+    <Compile Include="Data\ApplicationDbContext.cs" />
+    <Compile Include="Models\Inscricao.cs" />
+    <Compile Include="Models\ONG.cs" />
+    <Compile Include="Models\ProgramaVoluntariado.cs" />
+    <Compile Include="Models\Usuario.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\CopilotIndices\0.2.1657.32929\CodeChunks.db" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\CopilotIndices\0.2.1657.32929\SemanticSymbols.db" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\CopilotIndices\0.2.1657.32929\SemanticSymbols.db-shm" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\CopilotIndices\0.2.1657.32929\SemanticSymbols.db-wal" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\FileContentIndex\2ae6c1cd-9451-442a-88ab-067644b8fe8b.vsidx" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\FileContentIndex\98ae90ed-c506-47c4-a442-805c18e50864.vsidx" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\FileContentIndex\de1fa28a-9dcb-450c-984d-3f25e1947cdb.vsidx" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\v17\.wsuo" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\v17\DocumentLayout.backup.json" />
+    <None Include=".vs\gestao-voluntariado-mvp-funcional\v17\DocumentLayout.json" />
+    <None Include=".vs\slnx.sqlite" />
+    <None Include=".vs\VSWorkspaceState.json" />
+    <None Include="app.config" />
+    <None Include="Views\Account\Login.cshtml" />
+    <None Include="Views\Account\RegisterONG.cshtml" />
+    <None Include="Views\Account\RegisterVoluntario.cshtml" />
+    <None Include="Views\Home\Contato.cshtml" />
+    <None Include="Views\Home\Index.cshtml" />
+    <None Include="Views\Home\QuemSomos.cshtml" />
+    <None Include="Views\Home\Transparencia.cshtml" />
+    <None Include="Views\Shared\_Layout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\css\site.css" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include=".vs\GestaoVoluntariado\v17\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSHARP.Targets" />
+  <ProjectExtensions>
+    <VisualStudio AllowExistingFolder="true" />
+  </ProjectExtensions>
+</Project>

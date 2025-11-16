@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Contato";
+}
+
+<div class="container my-5">
+    <!-- Bloco de Título Principal -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="content-block p-5 text-center">
+                <h1 class="display-4 fw-bold mb-3">Fale Conosco</h1>
+                <p class="lead text-muted">Estamos aqui para ajudar sua ONG ou responder suas dúvidas sobre voluntariado.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Contato (Formulário e Informações) -->
+    <div class="row my-5">
+        <!-- Formulário de Contato (Esquerda) -->
+        <div class="col-lg-7 mb-4 mb-lg-0">
+            <div class="card p-5 h-100">
+                <h2 class="fw-bold mb-4">Envie sua Mensagem</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="nome" class="form-label fw-bold">Nome Completo</label>
+                        <input type="text" class="form-control" id="nome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">E-mail</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="assunto" class="form-label fw-bold">Assunto</label>
+                        <input type="text" class="form-control" id="assunto">
+                    </div>
+                    <div class="mb-3">
+                        <label for="mensagem" class="form-label fw-bold">Mensagem</label>
+                        <textarea class="form-control" id="mensagem" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Informações de Contato (Direita) -->
+        <div class="col-lg-5">
+            <div class="card p-4 h-100" style="background-color: var(--light-bg);">
+                <h2 class="fw-bold mb-4">Informações de Contato</h2>
+                
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary">E-mail de Suporte</h5>
+                    <p class="text-muted">suporte@gestaovoluntariado.com</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary">Telefone</h5>
+                    <p class="text-muted">(11) 99999-9999 (Seg. a Sex. das 9h às 18h)</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary">Endereço</h5>
+                    <p class="text-muted">Rua da Causa Social, 123 - Bairro do Impacto<br>São Paulo - SP</p>
+                </div>
+
+                <div class="mt-auto">
+                    <h5 class="fw-bold text-primary">Redes Sociais</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-primary" style="font-size: 1.5rem;">🔗</a>
+                        <a href="#" class="text-primary" style="font-size: 1.5rem;">🔗</a>
+                        <a href="#" class="text-primary" style="font-size: 1.5rem;">🔗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

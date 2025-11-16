@@ -1,0 +1,42 @@
+@model GestaoVoluntariado.Controllers.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="content-block p-5">
+                <h2 class="fw-bold text-center mb-4">Acessar Conta</h2>
+                <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@ViewData["ReturnUrl"]" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Senha</label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">Lembrar-me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <p class="text-muted">Ainda não tem conta?</p>
+                    <a asp-controller="Account" asp-action="RegisterVoluntario" class="btn btn-outline-secondary me-2">Sou Voluntário</a>
+                    <a asp-controller="Account" asp-action="RegisterONG" class="btn btn-outline-secondary">Sou ONG</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

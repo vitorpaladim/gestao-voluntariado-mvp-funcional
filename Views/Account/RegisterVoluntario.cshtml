@@ -1,0 +1,37 @@
+@model GestaoVoluntariado.Controllers.RegisterVoluntarioViewModel
+@{
+    ViewData["Title"] = "Cadastrar Voluntário";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="content-block p-5">
+                <h2 class="fw-bold text-center mb-4">Cadastrar Voluntário</h2>
+                <form asp-controller="Account" asp-action="RegisterVoluntario" method="post">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Senha</label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirmar Senha</label>
+                        <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Registrar Voluntário</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
